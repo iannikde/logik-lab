@@ -1,0 +1,7 @@
+{
+  "name": "Fußgängerampel",
+  "beschreibung": "Ein Zustandsautomat: Autos haben Grün, bis jemand die Taste drückt.",
+  "stufe": "ab Klasse 10",
+  "reihenfolge": 2,
+  "start": "kreuzung.chip"
+}

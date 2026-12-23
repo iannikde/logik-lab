@@ -1,0 +1,11 @@
+import "kern"
+
+chip VierKerne {
+  in a[32], b[32], an, neu
+  out summen[64]
+
+  for i in 0..3 {
+    k = Kern(a[i * 8 .. i * 8 + 7], b[i * 8 .. i * 8 + 7], an, neu)
+    summen[i * 16 .. i * 16 + 15] = k.summe
+  }
+}

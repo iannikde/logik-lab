@@ -1,0 +1,148 @@
+# Prüft Logik-Lab auf Windows und Mac und baut dort die Installationsdateien (EXE und DMG).
+# Bei einem gepushten Versions-Tag v* veröffentlicht ein eigener Job daraus das Release.
+name: Bauen
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Ein laufendes Release nie abbrechen.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  version:
+    name: Version prüfen
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Ein falscher Tag soll auffallen, bevor eine Viertelstunde gebaut wird.
+      - name: Tag, Versionen und Änderungsliste passen zusammen
+        run: bash scripts/release-notizen.sh "${GITHUB_REF_NAME#v}" notes.md
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: notizen
+          path: notes.md
+          if-no-files-found: error
+
+  build:
+    name: ${{ matrix.name }}
+    # Ohne Tag wird der Job davor übersprungen, gebaut wird trotzdem.
+    needs: version
+    if: ${{ !cancelled() && needs.version.result != 'failure' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            targets: wasm32-unknown-unknown
+            bundle: --bundles nsis
+            files: target/release/bundle/nsis/*.exe
+            artifact: logik-lab-windows
+          - name: Mac
+            os: macos-latest
+            targets: wasm32-unknown-unknown,aarch64-apple-darwin,x86_64-apple-darwin
+            bundle: --bundles dmg --target universal-apple-darwin
+            files: target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            artifact: logik-lab-mac
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        # bash statt PowerShell: gleiche Regeln für Argumente auf beiden Systemen.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+          targets: ${{ matrix.targets }}
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        with:
+          version: 12
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Abhängigkeiten der Oberfläche
+        run: pnpm --dir app install --frozen-lockfile
+
+      - name: Rust formatiert
+        run: cargo fmt --check
+
+      # ci-schritt.sh meldet Fehler zusätzlich als Annotation, lesbar auch ohne Anmeldung.
+      - name: Clippy
+        run: scripts/ci-schritt.sh cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Rust-Tests
+        run: scripts/ci-schritt.sh cargo test --locked --workspace
+
+      - name: Oberfläche prüfen
+        run: scripts/ci-schritt.sh pnpm --dir app check
+
+      - name: Installationsdatei bauen
+        run: scripts/ci-schritt.sh pnpm --dir app tauri build ${{ matrix.bundle }} -- --locked
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+
+  release:
+    name: Release veröffentlichen
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Dateien prüfen und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          windows="release/Logik-Lab_${version}_x64-setup.exe"
+          mac="release/Logik-Lab_${version}_universal.dmg"
+          for file in "$windows" "$mac"; do
+            if ! [[ -s "$file" ]]; then
+              echo "::error::Es fehlt $file"
+              exit 1
+            fi
+          done
+
+          # Vorabversionen wie 0.2.0-beta.1 ändern den Link auf die neueste Version nicht.
+          flags=()
+          if [[ "$version" == *-* ]]; then flags=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" "$windows" "$mac" --repo "$GITHUB_REPOSITORY" \
+            --title "Logik-Lab $version" --notes-file release/notes.md --verify-tag "${flags[@]}"

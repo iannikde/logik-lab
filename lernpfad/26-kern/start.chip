@@ -1,0 +1,7 @@
+chip Kern {
+  in a[8], b[8], an, neu
+  out summe[16]
+
+  reg s[16] = 0
+  summe = s
+}

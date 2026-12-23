@@ -1,0 +1,6 @@
+chip Weiche {
+  in a, b, wahl
+  out y
+
+  y = a & ~wahl | b & wahl
+}

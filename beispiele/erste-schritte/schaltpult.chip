@@ -1,0 +1,20 @@
+import "gatter"
+
+// Ein Schaltpult zum Ausprobieren. Ändere eine Zeile und sieh sofort, was passiert.
+main chip Schaltpult {
+  a = Switch("Schalter A")
+  b = Switch("Schalter B")
+  taste = Button("Taste")
+
+  Lamp(Beide(a.on, b.on), "beide an")
+  Lamp(Einer(a.on, b.on), "mindestens einer")
+  Lamp(a.on ^ b.on, "genau einer")
+
+  // Zählt, wie oft die Taste gedrückt wurde.
+  // Ein Register merkt sich, ob sie schon im Takt davor gedrückt war.
+  reg vorher
+  reg anzahl[8] = 0
+  vorher <- taste.on
+  anzahl <- anzahl + 1 when taste.on & ~vorher
+  Display(anzahl, "Taste gedrückt")
+}

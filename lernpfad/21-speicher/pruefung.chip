@@ -1,0 +1,12 @@
+import "speicher"
+
+test Speicher {
+  adresse wert schreiben | inhalt
+  3 42 1 | 0
+  3 0  0 | 42
+  7 99 1 | 0
+  7 0  0 | 99
+  3 0  0 | 42
+  3 1  1 | 42
+  3 0  0 | 1
+}

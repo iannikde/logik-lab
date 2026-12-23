@@ -1,0 +1,15 @@
+import "prozessor"
+
+test Prozessor {
+  befehl | adresse akku
+  0x15 | 0 0
+  0x23 | 1 5
+  0x31 | 2 8
+  0x5C | 3 7
+  0x37 | 4 7
+  0x5C | 5 0
+  0x43 | 12 0
+  0x1F | 3 0
+  0x00 | 4 15
+  0x00 | 4 15
+}

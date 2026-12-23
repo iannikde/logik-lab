@@ -1,0 +1,17 @@
+import "volladdierer"
+
+chip Addierer<N = 8> {
+  in a[N], b[N]
+  out summe[N], raus
+
+  wire u[N + 1]
+  u[0] = 0
+
+  for i in 0..N - 1 {
+    s = Volladdierer(a[i], b[i], u[i])
+    summe[i] = s.summe
+    u[i + 1] = s.raus
+  }
+
+  raus = u[N]
+}

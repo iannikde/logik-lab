@@ -1,0 +1,9 @@
+{
+  "titel": "Dein Prozessor",
+  "kapitel": "Ein eigener Prozessor",
+  "stufe": "Oberstufe",
+  "datei": "prozessor",
+  "braucht": [
+    "befehlszaehler"
+  ]
+}

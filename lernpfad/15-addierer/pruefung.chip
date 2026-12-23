@@ -1,0 +1,16 @@
+import "addierer"
+
+test Addierer {
+  a b | summe raus
+  0 0 | 0 0
+  100 27 | 127 0
+  128 127 | 255 0
+  255 1 | 0 1
+  200 100 | 44 1
+}
+
+test Addierer<16> {
+  a b | summe raus
+  1000 2000 | 3000 0
+  65535 65535 | 65534 1
+}

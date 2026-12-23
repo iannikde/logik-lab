@@ -1,0 +1,35 @@
+// Farbe eines Punkts: Je weiter weg von der Mitte, desto größer die Zahl. Mit der Zeit wandern die Ringe.
+chip Ringe {
+  in x[7], y[7], mitteX[7], mitteY[7], zeit[8]
+  out farbe[8]
+
+  a = Abstand(x, mitteX)
+  b = Abstand(y, mitteY)
+
+  // Der Satz des Pythagoras: a² + b². Die Wurzel braucht es für Ringe nicht.
+  quadrat = extend(a, 14) * extend(a, 14) + extend(b, 14) * extend(b, 14)
+  farbe = quadrat[4..11] - zeit
+}
+
+test Ringe {
+  x y mitteX mitteY zeit | farbe
+  10 10 10 10 0 | 0
+  14 10 10 10 0 | 1
+  10 26 10 10 0 | 16
+  10 26 10 10 6 | 10
+}
+
+// Abstand zweier Zahlen, immer positiv.
+chip Abstand {
+  in a[7], b[7]
+  out y[7]
+
+  y = a < b ? b - a : a - b
+}
+
+test Abstand {
+  a b | y
+  5 3 | 2
+  3 5 | 2
+  7 7 | 0
+}

@@ -1,0 +1,66 @@
+import "programm"
+
+// Nach 3, 2 und 1 muss die 0 kommen und bleiben. Wie viele Takte das Programm dazwischen braucht, ist egal.
+chip Zuschauer {
+  out fertig, falsch
+
+  r = Rechner()
+  reg letzter[8] = 0
+  reg war3 = 0
+  reg war2 = 0
+  reg war1 = 0
+  reg fehler = 0
+  letzter <- r.akku
+
+  neu = r.akku != letzter
+  war3 <- 1 when r.akku == 3
+  war2 <- 1 when r.akku == 2 & war3
+  war1 <- 1 when r.akku == 1 & war2
+  fehler <- 1 when neu & r.akku > letzter & war3
+  fehler <- 1 when r.akku > 3 | r.adresse > 4
+  fertig = war1 & r.akku == 0
+  falsch = fehler
+}
+
+test Zuschauer {
+  | fertig falsch
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | x x
+  | 1 0
+}

@@ -1,0 +1,11 @@
+import "volladdierer"
+
+chip Addierer4 {
+  in a[4], b[4]
+  out summe[4], raus
+
+  s0 = Volladdierer(a[0], b[0], 0)
+  summe[0] = s0.summe
+  summe[1..3] = 0
+  raus = 0
+}

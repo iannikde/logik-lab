@@ -1,0 +1,90 @@
+// Alles in diesem Rechner beginnt mit einem einzigen Bauteil: nand.
+// nand(a, b) ist nur dann 0, wenn beide Eingänge 1 sind.
+
+chip Nicht {
+  in a
+  out y
+  y = nand(a, a)
+}
+
+test Nicht {
+  a | y
+  0 | 1
+  1 | 0
+}
+
+chip Und {
+  in a, b
+  out y
+  n = nand(a, b)
+  y = nand(n, n)
+}
+
+test Und {
+  a b | y
+  0 0 | 0
+  0 1 | 0
+  1 0 | 0
+  1 1 | 1
+}
+
+chip Oder {
+  in a, b
+  out y
+  y = nand(nand(a, a), nand(b, b))
+}
+
+test Oder {
+  a b | y
+  0 0 | 0
+  0 1 | 1
+  1 0 | 1
+  1 1 | 1
+}
+
+// Entweder a oder b, aber nicht beide.
+chip EntwederOder {
+  in a, b
+  out y
+  n = nand(a, b)
+  y = nand(nand(a, n), nand(b, n))
+}
+
+test EntwederOder {
+  a b | y
+  0 0 | 0
+  0 1 | 1
+  1 0 | 1
+  1 1 | 0
+}
+
+// Weiche: Bei s = 1 kommt a durch, sonst b.
+chip Weiche {
+  in s, a, b
+  out y
+  y = nand(nand(s, a), nand(nand(s, s), b))
+}
+
+test Weiche {
+  s a b | y
+  0 0 1 | 1
+  0 1 0 | 0
+  1 0 1 | 0
+  1 1 0 | 1
+}
+
+// Dieselbe Weiche für viele Leitungen nebeneinander.
+chip BreiteWeiche<N = 16> {
+  in s, a[N], b[N]
+  out y[N]
+  for i in 0..N-1 {
+    w = Weiche(s, a[i], b[i])
+    y[i] = w.y
+  }
+}
+
+test BreiteWeiche<4> {
+  s a b | y
+  0 5 9 | 9
+  1 5 9 | 5
+}

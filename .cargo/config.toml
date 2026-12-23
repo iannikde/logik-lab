@@ -1,0 +1,3 @@
+# Tiefe Schaltungen brauchen beim Übersetzen mehr Stapel als das eine Megabyte, das WebAssembly sonst bekommt.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=-zstack-size=16777216"]

@@ -1,0 +1,7 @@
+chip Halbaddierer {
+  in a, b
+  out summe, uebertrag
+
+  summe = 0
+  uebertrag = 0
+}

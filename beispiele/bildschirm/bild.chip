@@ -1,0 +1,21 @@
+import "ringe"
+
+// In jedem Takt entsteht ein Bildpunkt. Es gibt kein Programm, nur Gatter.
+main chip Bild {
+  mem punkte[16384][8]
+  Screen(128, 128, source: punkte)
+  maus = Mouse()
+  uhr = Clock()
+
+  // Die Stelle läuft Zeile für Zeile durch das ganze Bild und beginnt dann von vorn.
+  reg stelle[14] = 0
+  stelle <- stelle + 1
+
+  punkte[stelle] <- Ringe(
+    x: stelle[0..6],
+    y: stelle[7..13],
+    mitteX: maus.x[0..6],
+    mitteY: maus.y[0..6],
+    zeit: uhr.ms[4..11]
+  )
+}

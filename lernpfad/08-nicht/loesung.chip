@@ -1,0 +1,6 @@
+chip Nicht {
+  in a
+  out y
+
+  y = nand(a, a)
+}

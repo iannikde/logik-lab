@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <clipPath id="blatt"><rect x="100" y="100" width="824" height="824" rx="150"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="150" fill="#1a4c9c"/>
+  <g clip-path="url(#blatt)">
+    <path d="M212 100v824M312 100v824M412 100v824M512 100v824M612 100v824M712 100v824M812 100v824M100 212h824M100 312h824M100 412h824M100 512h824M100 612h824M100 712h824M100 812h824" stroke="#ffffff" stroke-opacity="0.16" stroke-width="5"/>
+    <g stroke-width="48" stroke-linecap="butt">
+      <path d="M100 412h250" stroke="#ffd84d"/>
+      <path d="M100 612h250M690 512h234" stroke="#8fb5ee"/>
+      <path d="M350 312h140a200 200 0 0 1 0 400H350z" fill="#133d83" stroke="#f2f7ff" stroke-linejoin="miter"/>
+    </g>
+  </g>
+</svg>

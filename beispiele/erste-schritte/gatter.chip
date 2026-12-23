@@ -1,0 +1,31 @@
+// Zwei kleine Chips, die in schaltpult.chip benutzt werden.
+
+chip Beide {
+  in a, b
+  out y
+
+  y = a & b
+}
+
+test Beide {
+  a b | y
+  0 0 | 0
+  0 1 | 0
+  1 0 | 0
+  1 1 | 1
+}
+
+chip Einer {
+  in a, b
+  out y
+
+  y = a | b
+}
+
+test Einer {
+  a b | y
+  0 0 | 0
+  0 1 | 1
+  1 0 | 1
+  1 1 | 1
+}

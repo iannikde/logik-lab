@@ -1,0 +1,36 @@
+import "teile/cpu"
+
+// Der ganze Rechner: Prozessor, Speicher, Bildschirm und Tastatur.
+//
+// Speicherplan
+//   0x0000  Programme und Daten
+//   0xF000  Bildschirm, 40 mal 25 Zeichen
+//   0xFFF0  Tastatur: letzte Taste
+//   0xFFF1  Tastatur: wie viele Tasten schon gedrückt wurden
+//   0xFFF2  Uhr: Millisekunden
+//   0xFFF3  Zufallszahl
+//   0xFFF4  Uhr: Sekunden seit dem Start
+main chip Computer {
+  mem ram[65536][16] from "programme/system.asm"
+  TextScreen(40, 25, source: ram, start: 0xF000)
+  taste = Keyboard()
+  uhr = Clock()
+
+  wire lesewert[16]
+  wire pc[16]
+  cpu = Cpu(befehl: ram[pc], danach: ram[pc + 1], gelesen: lesewert)
+  pc = cpu.pc
+  ram[cpu.adresse] <- cpu.daten when cpu.schreibe
+
+  reg zufall[16] = 0xACE1
+  zufall <- zufall[0..14] ++ (zufall[15] ^ zufall[13] ^ zufall[12] ^ zufall[10])
+
+  lesewert = match cpu.adresse {
+    0xFFF0 => extend(taste.code, 16)
+    0xFFF1 => extend(taste.count, 16)
+    0xFFF2 => uhr.ms
+    0xFFF3 => zufall
+    0xFFF4 => uhr.seconds
+    else => ram[cpu.adresse]
+  }
+}

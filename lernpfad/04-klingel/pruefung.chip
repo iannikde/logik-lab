@@ -1,0 +1,9 @@
+import "klingel"
+
+test Klingel {
+  vorne hinten | laeuten
+  0 0 | 0
+  0 1 | 1
+  1 0 | 1
+  1 1 | 1
+}

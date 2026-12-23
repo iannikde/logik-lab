@@ -1,0 +1,6 @@
+chip Alarmanlage {
+  in scharf, tuer, fenster
+  out alarm
+
+  alarm = scharf
+}

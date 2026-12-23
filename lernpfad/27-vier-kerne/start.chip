@@ -1,0 +1,9 @@
+import "kern"
+
+chip VierKerne {
+  in a[32], b[32], an, neu
+  out summen[64]
+
+  k = Kern(a[0..7], b[0..7], an, neu)
+  summen = extend(k.summe, 64)
+}

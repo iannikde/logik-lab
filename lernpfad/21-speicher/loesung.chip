@@ -1,0 +1,8 @@
+chip Speicher {
+  in adresse[4], wert[8], schreiben
+  out inhalt[8]
+
+  mem zellen[16][8]
+  inhalt = zellen[adresse]
+  zellen[adresse] <- wert when schreiben
+}

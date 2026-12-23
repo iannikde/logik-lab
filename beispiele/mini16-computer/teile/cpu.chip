@@ -1,0 +1,63 @@
+import "teile/addierer"
+import "teile/rechenwerk"
+import "teile/register"
+
+// Der Prozessor führt in jedem Takt einen Befehl aus.
+// Aufbau eines Befehls: Art (4 Bit), Ziel (3), Register a (3), Register b (3), Rechenart (3)
+chip Cpu {
+  in befehl[16]    // steht im Speicher an der Stelle pc
+  in danach[16]    // steht direkt dahinter, für Befehle mit einer großen Zahl
+  in gelesen[16]   // steht im Speicher an der Stelle adresse
+  out pc[16], adresse[16], daten[16], schreibe
+
+  // 1. Befehl zerlegen
+  art = befehl[12..15]
+  rechnen = art == 0
+  kleineZahl = signExtend(befehl[0..5], 16)
+  sprungweite = signExtend(befehl[0..8], 16)
+
+  // 2. Register lesen
+  wire ergebnis[16]
+  behalten = art <= 3 | art == 7
+  nb = rechnen ? befehl[3..5] : befehl[9..11]
+  r = Registersatz(ziel: befehl[9..11], d: ergebnis, schreibe: behalten, na: befehl[6..8], nb: nb)
+
+  // 3. Rechnen
+  y = rechnen ? r.b : kleineZahl
+  f = rechnen ? befehl[0..2] : 0
+  alu = Rechenwerk(r.a, y, f)
+  adresse = alu.y
+  daten = r.b
+  schreibe = art == 4
+
+  // 4. Wie geht es weiter?
+  reg zaehler[16] = 0
+  schritt = art == 2 | art == 7 ? 0x0002 : 0x0001
+  weiter = Addierer(zaehler, schritt, 0)
+  ziel = Addierer(weiter.summe, sprungweite, 0)
+  istNull = r.b == 0
+  zaehler <- match art {
+    5 => istNull ? weiter.summe : ziel.summe
+    6 => istNull ? ziel.summe : weiter.summe
+    7 => danach
+    8 => r.a
+    else => weiter.summe
+  }
+  pc = zaehler
+
+  // 5. Ergebnis merken
+  ergebnis = match art {
+    2 => danach
+    3 => gelesen
+    7 => weiter.summe
+    else => alu.y
+  }
+}
+
+// r1 = 5, r2 = r1 + 1, speichere r2 an Stelle 9
+test Cpu {
+  befehl danach gelesen | pc adresse daten schreibe
+  0x2200 5 0 | 0 x x 0
+  0x1441 0 0 | 2 6 x 0
+  0x4409 0 0 | 3 9 6 1
+}

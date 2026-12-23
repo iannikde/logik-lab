@@ -1,0 +1,11 @@
+{
+  "titel": "Die Weiche",
+  "kapitel": "Rechnen mit 0 und 1",
+  "stufe": "ab Klasse 9",
+  "datei": "weiche",
+  "erlaubt": [
+    "und",
+    "oder",
+    "nicht"
+  ]
+}

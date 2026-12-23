@@ -1,0 +1,9 @@
+chip Zaehler {
+  in an, zurueck
+  out stand[8]
+
+  reg z[8] = 0
+  z <- z + 1 when an
+  z <- 0 when zurueck
+  stand = z
+}

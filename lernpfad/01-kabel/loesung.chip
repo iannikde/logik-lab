@@ -1,0 +1,6 @@
+chip Kabel {
+  in schalter
+  out lampe
+
+  lampe = schalter
+}

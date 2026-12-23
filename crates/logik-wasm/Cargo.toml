@@ -1,0 +1,17 @@
+[package]
+name = "logik-wasm"
+description = "Der Kern als WebAssembly-Modul für die App-Oberfläche"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+logik-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,42 @@
+import "teile/gatter"
+
+// Merkt sich eine Zahl. Nur bei schreibe = 1 übernimmt es eine neue.
+chip Register<N = 16> {
+  in d[N], schreibe
+  out q[N]
+  reg speicher[N] = 0
+  neu = BreiteWeiche<N>(schreibe, d, speicher)
+  speicher <- neu.y
+  q = speicher
+}
+
+test Register {
+  d schreibe | q
+  7 1 | 0
+  9 0 | 7
+  9 1 | 7
+  0 0 | 9
+}
+
+// Acht Register. Register 0 ist immer 0, das spart viele Sonderfälle.
+chip Registersatz {
+  in ziel[3], d[16], schreibe, na[3], nb[3]
+  out a[16], b[16]
+  r1 = Register(d, schreibe & ziel == 1)
+  r2 = Register(d, schreibe & ziel == 2)
+  r3 = Register(d, schreibe & ziel == 3)
+  r4 = Register(d, schreibe & ziel == 4)
+  r5 = Register(d, schreibe & ziel == 5)
+  r6 = Register(d, schreibe & ziel == 6)
+  r7 = Register(d, schreibe & ziel == 7)
+  a = match na { 0 => 0, 1 => r1.q, 2 => r2.q, 3 => r3.q, 4 => r4.q, 5 => r5.q, 6 => r6.q, 7 => r7.q }
+  b = match nb { 0 => 0, 1 => r1.q, 2 => r2.q, 3 => r3.q, 4 => r4.q, 5 => r5.q, 6 => r6.q, 7 => r7.q }
+}
+
+test Registersatz {
+  ziel d schreibe na nb | a b
+  1 11 1 1 2 | 0 0
+  2 22 1 1 2 | 11 0
+  0 99 1 1 2 | 11 22
+  0 0 0 0 2 | 0 22
+}

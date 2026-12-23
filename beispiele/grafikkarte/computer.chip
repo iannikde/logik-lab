@@ -1,0 +1,71 @@
+import "cpu"
+import "gpu"
+
+// Prozessor und Grafikkarte teilen sich die Arbeit.
+// Ändere KERNE auf 4 oder 16 und vergleiche, wie viele Takte ein Bild braucht.
+//
+// Speicherplan des Prozessors
+//   0x0000  Programm
+//   0x8000  Bild, 192 mal 128 Punkte
+//   0xFF00  Grafikkarte: Anfang des Programms
+//   0xFF01  Grafikkarte: Zahl für das Programm
+//   0xFF02  Grafikkarte: schreiben startet sie, lesen zeigt, ob sie noch arbeitet
+//   0xFF03  Stoppuhr: 1 startet, 0 hält an
+//   0xFF10  Knöpfe
+//   0xFF11  Uhr in Millisekunden
+main chip Computer<KERNE = 8> {
+  mem ram[4096][16] from "programme/start.asm"
+  mem shader[256][32] from "programme/shader.asm"
+  mem bild[24576][16]
+  Screen(192, 128, source: bild)
+  k1 = Button("Prozessor malt")
+  k2 = Button("Grafikkarte malt")
+  k3 = Button("Apfelmännchen")
+  uhr = Clock()
+
+  // ---------------------------------------------------------------- Prozessor
+  wire pc[16], lesewert[16], danach[16]
+  danach = pc + 1
+  cpu = Cpu(befehl: ram[pc[0..11]], danach: ram[danach[0..11]], gelesen: lesewert)
+  pc = cpu.pc
+  oben = cpu.adresse[8..15] == 0xFF
+  stelle = cpu.adresse[0..7]
+  ram[cpu.adresse[0..11]] <- cpu.daten when cpu.schreibe & cpu.adresse[12..15] == 0
+  bild[cpu.adresse[0..14]] <- cpu.daten when cpu.schreibe & cpu.adresse[15] & ~oben
+
+  // ---------------------------------------------------------------- Grafikkarte
+  reg programm[8] = 0
+  reg zahl[16] = 0
+  an = cpu.schreibe & oben
+  programm <- cpu.daten[0..7] when an & stelle == 0
+  zahl <- cpu.daten when an & stelle == 1
+
+  wire wahr[KERNE], spc[8]
+  befehl = shader[spc]
+  gpu = Steuerwerk<KERNE>(los: an & stelle == 2, programm: programm, befehl: befehl, einerWahr: any(wahr))
+  spc = gpu.pc
+  for i in 0..KERNE - 1 {
+    kern = Kern(befehl: befehl, x: gpu.x + i, y: gpu.y, t: zahl, laeuft: gpu.laeuft)
+    wahr[i] = kern.wahr
+    punkt = gpu.y * 192 + gpu.x + i
+    bild[punkt[0..14]] <- kern.farbe when gpu.malt
+  }
+  Lamp(gpu.laeuft, "Grafikkarte arbeitet")
+
+  // ---------------------------------------------------------------- Stoppuhr
+  reg misst = 0
+  reg takte[32] = 0
+  reg dauer[32] = 0
+  uhrwerk = an & stelle == 3
+  misst <- cpu.daten[0] when uhrwerk
+  takte <- uhrwerk ? 0 : takte + 1 when misst | uhrwerk
+  dauer <- takte when uhrwerk & ~cpu.daten[0]
+  Display(dauer, "Takte für ein Bild")
+
+  lesewert = oben ? match stelle {
+    2 => extend(gpu.laeuft, 16)
+    0x10 => extend(k3.on ++ k2.on ++ k1.on, 16)
+    0x11 => uhr.ms
+    else => 0
+  } : ram[cpu.adresse[0..11]]
+}

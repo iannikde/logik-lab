@@ -1,0 +1,22 @@
+import "befehlszaehler"
+
+chip Prozessor {
+  in befehl[8]
+  out adresse[4], akku[8]
+
+  op = befehl[4..7]
+  n = befehl[0..3]
+
+  reg a[8] = 0
+  a <- match op {
+    1 => extend(n, 8)
+    2 => a + extend(n, 8)
+    3 => a - extend(n, 8)
+    else => a
+  }
+  akku = a
+
+  springen = op == 4 | op == 5 & a == 0
+  zaehler = Befehlszaehler(ziel: n, springen: springen, halt: op == 0)
+  adresse = zaehler.adresse
+}

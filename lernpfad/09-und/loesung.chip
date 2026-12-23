@@ -1,0 +1,8 @@
+import "nicht"
+
+chip Und {
+  in a, b
+  out y
+
+  y = Nicht(nand(a, b))
+}

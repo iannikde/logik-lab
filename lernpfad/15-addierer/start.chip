@@ -1,0 +1,16 @@
+import "volladdierer"
+
+chip Addierer<N = 8> {
+  in a[N], b[N]
+  out summe[N], raus
+
+  wire u[N + 1]
+  u[0] = 0
+
+  for i in 0..N - 1 {
+    summe[i] = a[i] ^ b[i]
+    u[i + 1] = 0
+  }
+
+  raus = u[N]
+}

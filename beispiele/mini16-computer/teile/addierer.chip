@@ -1,0 +1,59 @@
+import "teile/gatter"
+
+// Addiert zwei einzelne Bits.
+chip Halbaddierer {
+  in a, b
+  out summe, uebertrag
+  x = EntwederOder(a, b)
+  u = Und(a, b)
+  summe = x.y
+  uebertrag = u.y
+}
+
+test Halbaddierer {
+  a b | summe uebertrag
+  0 0 | 0 0
+  0 1 | 1 0
+  1 0 | 1 0
+  1 1 | 0 1
+}
+
+// Addiert zwei Bits und den Übertrag der Stelle davor.
+chip Volladdierer {
+  in a, b, c
+  out summe, uebertrag
+  h1 = Halbaddierer(a, b)
+  h2 = Halbaddierer(h1.summe, c)
+  o = Oder(h1.uebertrag, h2.uebertrag)
+  summe = h2.summe
+  uebertrag = o.y
+}
+
+test Volladdierer {
+  a b c | summe uebertrag
+  0 0 0 | 0 0
+  1 0 0 | 1 0
+  0 1 1 | 0 1
+  1 1 1 | 1 1
+}
+
+// Schriftliches Addieren: Jede Stelle gibt ihren Übertrag an die nächste weiter.
+chip Addierer<N = 16> {
+  in a[N], b[N], c
+  out summe[N], uebertrag
+  wire u[N + 1]
+  u[0] = c
+  for i in 0..N-1 {
+    v = Volladdierer(a[i], b[i], u[i])
+    summe[i] = v.summe
+    u[i + 1] = v.uebertrag
+  }
+  uebertrag = u[N]
+}
+
+test Addierer {
+  a b c | summe uebertrag
+  1 2 0 | 3 0
+  1000 234 1 | 1235 0
+  65535 1 0 | 0 1
+}

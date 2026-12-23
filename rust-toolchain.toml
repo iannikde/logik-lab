@@ -1,0 +1,6 @@
+# rustup holt damit beim ersten Bauen von selbst alles Nötige, auch das Ziel für die Oberfläche.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

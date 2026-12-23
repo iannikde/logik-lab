@@ -1,0 +1,21 @@
+import "prozessor"
+
+chip Programm {
+  in adresse[4]
+  out befehl[8]
+
+  befehl = match adresse {
+    0 => 0x13
+    else => 0x00
+  }
+}
+
+chip Rechner {
+  out akku[8], adresse[4]
+
+  wire befehl[8]
+  cpu = Prozessor(befehl)
+  befehl = Programm(cpu.adresse)
+  akku = cpu.akku
+  adresse = cpu.adresse
+}

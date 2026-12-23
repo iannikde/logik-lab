@@ -1,0 +1,10 @@
+import "halbaddierer"
+
+chip Volladdierer {
+  in a, b, rein
+  out summe, raus
+
+  erst = Halbaddierer(a, b)
+  summe = erst.summe
+  raus = erst.uebertrag
+}

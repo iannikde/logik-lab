@@ -1,0 +1,12 @@
+[package]
+name = "logik-core"
+description = "Sprache, Prüfung, Optimierer, Übersetzer und Zeitlupe von Logik-Lab, ohne Oberfläche und ohne Dateizugriff"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+chip Rechenwerk {
+  in a[8], b[8], op[2]
+  out y[8], null
+
+  y = match op {
+    0 => a + b
+    else => 0
+  }
+  null = 0
+}

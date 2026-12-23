@@ -1,0 +1,7 @@
+import "nicht"
+
+test Nicht {
+  a | y
+  0 | 1
+  1 | 0
+}

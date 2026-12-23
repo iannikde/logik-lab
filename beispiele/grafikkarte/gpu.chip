@@ -1,0 +1,63 @@
+// Ein Rechenkern. Er hat eigene Register, aber keinen eigenen Befehlszähler:
+// Alle Kerne bekommen in jedem Takt denselben Befehl.
+chip Kern {
+  in befehl[32], x[16], y[16], t[16], laeuft
+  out farbe[16], wahr
+
+  mem r[8][32]
+  art = befehl[28..31]
+  a = r[befehl[22..24]]
+  b = r[befehl[19..21]]
+  zahl = signExtend(befehl[0..18], 32)
+
+  // Malnehmen mit Komma: 64 Bit breit rechnen und die mittleren 32 Bit nehmen
+  mal = signExtend(a, 64) * signExtend(b, 64)
+
+  neu = match art {
+    0 => a + b
+    1 => a - b
+    2 => mal[16..47]
+    3 => a & b
+    4 => a ^ b
+    5 => a + zahl
+    6 => a & zahl
+    7 => zahl
+    8 => extend(lessSigned(a, zahl), 32)
+    9 => a << zahl[0..4]
+    10 => a >> zahl[0..4]
+    11 => extend(x, 32)
+    12 => extend(y, 32)
+    else => extend(t, 32)
+  }
+  r[befehl[25..27]] <- neu when laeuft & art <= 13
+  farbe = a[0..15]
+  wahr = a != 0
+}
+
+// Das Steuerwerk sagt allen Kernen, was zu tun ist und welche Bildpunkte dran sind.
+chip Steuerwerk<KERNE = 8, BREITE = 192, HOEHE = 128> {
+  in los, programm[8], befehl[32], einerWahr
+  out pc[8], x[16], y[16], malt, laeuft
+
+  reg zaehler[8] = 0
+  reg spalte[16] = 0
+  reg zeile[16] = 0
+  reg an = 0
+
+  art = befehl[28..31]
+  fertig = an & art == 15          // pixel: diese Gruppe ist gemalt
+  springt = art == 14 & einerWahr  // jany: mindestens ein Kern rechnet noch
+  letzteSpalte = spalte == BREITE - KERNE
+  letzteZeile = zeile == HOEHE - 1
+
+  zaehler <- los | fertig ? programm : springt ? befehl[0..7] : zaehler + 1 when los | an
+  spalte <- los | letzteSpalte ? 0 : spalte + KERNE when los | fertig
+  zeile <- los ? 0 : zeile + 1 when los | (fertig & letzteSpalte)
+  an <- los | ~(letzteSpalte & letzteZeile) when los | fertig
+
+  pc = zaehler
+  x = spalte
+  y = zeile
+  malt = fertig
+  laeuft = an
+}

@@ -1,0 +1,54 @@
+// Zustände der Ampel:
+//   0 Autos fahren    1 Gelb    2 Fußgänger gehen    3 Rot und Gelb
+chip Steuerung {
+  in sekunde, wunsch
+  out rot, gelb, gruen, gehen, kommtGleich, rest[4]
+
+  reg zustand[2] = 0
+  reg zeit[4] = 5
+  reg gemerkt = 0
+
+  vorbei = zeit == 0
+
+  // Im Zustand 0 geht es nur weiter, wenn jemand gedrückt hat.
+  weiter = sekunde & vorbei & (zustand != 0 | gemerkt)
+
+  zeit <- zeit - 1 when sekunde & ~vorbei
+  zeit <- match zustand {
+    0 => 2 // danach Gelb
+    1 => 6 // danach gehen die Fußgänger
+    2 => 1 // danach Rot und Gelb
+    else => 5 // danach fahren die Autos
+  } when weiter
+  zustand <- zustand + 1 when weiter
+
+  // Der Wunsch bleibt gemerkt, bis die Fußgänger gehen dürfen.
+  gemerkt <- 1 when wunsch & zustand != 2
+  gemerkt <- 0 when weiter & zustand == 1
+
+  gruen = zustand == 0
+  gelb = zustand == 1 | zustand == 3
+  rot = zustand == 2 | zustand == 3
+  gehen = zustand == 2
+  kommtGleich = gemerkt
+  rest = zeit
+}
+
+// Jede Zeile ist hier eine Sekunde. Ohne Wunsch bleibt es für die Autos grün.
+test Steuerung {
+  sekunde wunsch | rot gelb gruen gehen kommtGleich
+  1 0 | 0 0 1 0 0
+  1 0 | 0 0 1 0 0
+  1 0 | 0 0 1 0 0
+  1 0 | 0 0 1 0 0
+  1 0 | 0 0 1 0 0
+  1 0 | 0 0 1 0 0
+  1 0 | 0 0 1 0 0
+  1 1 | 0 0 1 0 0
+  1 0 | 0 0 1 0 1
+  1 0 | 0 1 0 0 1
+  1 0 | 0 1 0 0 1
+  1 0 | 0 1 0 0 1
+  1 0 | 1 0 0 1 0
+  0 0 | 1 0 0 1 0
+}

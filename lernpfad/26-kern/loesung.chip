@@ -1,0 +1,11 @@
+chip Kern {
+  in a[8], b[8], an, neu
+  out summe[16]
+
+  produkt = extend(a, 16) * extend(b, 16)
+
+  reg s[16] = 0
+  s <- s + produkt when an
+  s <- produkt when an & neu
+  summe = s
+}

@@ -1,0 +1,26 @@
+// Die Befehle des Mini16. Links steht, wie man sie schreibt, rechts die Bits.
+isa Mini16 {
+  word 16
+  registers r0, r1, r2, r3, r4, r5, r6, r7
+
+  add  rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b000
+  sub  rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b001
+  and  rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b010
+  or   rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b011
+  xor  rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b100
+  shl  rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b101
+  shr  rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b110
+  lt   rd: reg, ra: reg, rb: reg => 0x0 ++ rd ++ ra ++ rb ++ 0b111
+  mov  rd: reg, ra: reg          => 0x0 ++ rd ++ ra ++ 0b000000
+
+  addi rd: reg, ra: reg, zahl: signed 6 => 0x1 ++ rd ++ ra ++ zahl
+  li   rd: reg, zahl: 16                => 0x2 ++ rd ++ 0b000000000 ++ zahl
+  ld   rd: reg, ra: reg, plus: signed 6 => 0x3 ++ rd ++ ra ++ plus
+  st   rd: reg, ra: reg, plus: signed 6 => 0x4 ++ rd ++ ra ++ plus
+
+  bnz  rd: reg, ziel: relative 9 => 0x5 ++ rd ++ ziel
+  bz   rd: reg, ziel: relative 9 => 0x6 ++ rd ++ ziel
+  call rd: reg, ziel: 16         => 0x7 ++ rd ++ 0b000000000 ++ ziel
+  jmp  ziel: 16                  => 0x7000 ++ ziel
+  jr   ra: reg                   => 0x8 ++ 0b000 ++ ra ++ 0b000000
+}

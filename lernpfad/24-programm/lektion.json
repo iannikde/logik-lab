@@ -1,0 +1,9 @@
+{
+  "titel": "Dein erstes Programm",
+  "kapitel": "Ein eigener Prozessor",
+  "stufe": "Oberstufe",
+  "datei": "programm",
+  "braucht": [
+    "prozessor"
+  ]
+}

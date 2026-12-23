@@ -1,0 +1,10 @@
+import "und"
+import "oder"
+
+chip EntwederOder {
+  in a, b
+  out y
+
+  nichtBeide = nand(a, b)
+  y = nichtBeide
+}

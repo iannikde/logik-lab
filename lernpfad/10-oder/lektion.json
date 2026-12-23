@@ -1,0 +1,12 @@
+{
+  "titel": "Oder aus NAND",
+  "kapitel": "Alles aus einem Baustein",
+  "stufe": "ab Klasse 8",
+  "datei": "oder",
+  "braucht": [
+    "nicht"
+  ],
+  "erlaubt": [
+    "nand"
+  ]
+}

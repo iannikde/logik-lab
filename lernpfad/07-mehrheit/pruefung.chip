@@ -1,0 +1,13 @@
+import "mehrheit"
+
+test Mehrheit {
+  a b c | ja
+  0 0 0 | 0
+  0 0 1 | 0
+  0 1 0 | 0
+  0 1 1 | 1
+  1 0 0 | 0
+  1 0 1 | 1
+  1 1 0 | 1
+  1 1 1 | 1
+}

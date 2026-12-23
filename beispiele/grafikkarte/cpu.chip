@@ -1,0 +1,50 @@
+// Derselbe Mini16 wie im Projekt „Mini16-Computer“, nur kurz aufgeschrieben.
+chip Cpu {
+  in befehl[16], danach[16], gelesen[16]
+  out pc[16], adresse[16], daten[16], schreibe
+
+  mem r[8][16]
+  reg zaehler[16] = 0
+
+  art = befehl[12..15]
+  rechnen = art == 0
+  a = r[befehl[6..8]]
+  b = r[rechnen ? befehl[3..5] : befehl[9..11]]
+  zahl = rechnen ? b : signExtend(befehl[0..5], 16)
+
+  y = match rechnen ? befehl[0..2] : 0 {
+    0 => a + zahl
+    1 => a - zahl
+    2 => a & zahl
+    3 => a | zahl
+    4 => a ^ zahl
+    5 => a << zahl[0..3]
+    6 => a >> zahl[0..3]
+    7 => extend(a < zahl, 16)
+  }
+
+  weiter = zaehler + (art == 2 | art == 7 ? 2 : 1)
+  ziel = weiter + signExtend(befehl[0..8], 16)
+  zaehler <- match art {
+    5 => b == 0 ? weiter : ziel
+    6 => b == 0 ? ziel : weiter
+    7 => danach
+    8 => a
+    else => weiter
+  }
+
+  ergebnis = match art { 2 => danach, 3 => gelesen, 7 => weiter, else => y }
+  r[befehl[9..11]] <- ergebnis when (art <= 3 | art == 7) & befehl[9..11] != 0
+
+  pc = zaehler
+  adresse = y
+  daten = b
+  schreibe = art == 4
+}
+
+test Cpu {
+  befehl danach gelesen | pc adresse daten schreibe
+  0x2200 5 0 | 0 x x 0
+  0x1441 0 0 | 2 6 x 0
+  0x4409 0 0 | 3 9 6 1
+}

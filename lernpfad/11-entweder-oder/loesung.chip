@@ -1,0 +1,9 @@
+chip EntwederOder {
+  in a, b
+  out y
+
+  nichtBeide = nand(a, b)
+  nurA = nand(a, nichtBeide)
+  nurB = nand(b, nichtBeide)
+  y = nand(nurA, nurB)
+}

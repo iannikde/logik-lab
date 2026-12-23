@@ -1,0 +1,6 @@
+chip Treppenlicht {
+  in unten, oben
+  out licht
+
+  licht = unten | oben
+}

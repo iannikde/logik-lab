@@ -1,0 +1,7 @@
+chip Alarmanlage {
+  in scharf, tuer, fenster
+  out alarm
+
+  offen = tuer | fenster
+  alarm = scharf & offen
+}

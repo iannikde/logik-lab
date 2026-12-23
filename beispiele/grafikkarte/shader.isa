@@ -1,0 +1,28 @@
+// Befehle der Grafikkarte. Alle Kerne führen denselben Befehl aus, jeder mit seinen eigenen Zahlen.
+// Kommazahlen haben 16 Bit hinter dem Komma: 65536 ist 1,0.
+isa Shader {
+  word 32
+  registers r0, r1, r2, r3, r4, r5, r6, r7
+
+  add   rd: reg, ra: reg, rb: reg   => 0x0 ++ rd ++ ra ++ rb ++ 0b0000000000000000000
+  sub   rd: reg, ra: reg, rb: reg   => 0x1 ++ rd ++ ra ++ rb ++ 0b0000000000000000000
+  mul   rd: reg, ra: reg, rb: reg   => 0x2 ++ rd ++ ra ++ rb ++ 0b0000000000000000000
+  and   rd: reg, ra: reg, rb: reg   => 0x3 ++ rd ++ ra ++ rb ++ 0b0000000000000000000
+  xor   rd: reg, ra: reg, rb: reg   => 0x4 ++ rd ++ ra ++ rb ++ 0b0000000000000000000
+  addi  rd: reg, ra: reg, zahl: signed 19 => 0x5 ++ rd ++ ra ++ 0b000 ++ zahl
+  andi  rd: reg, ra: reg, zahl: signed 19 => 0x6 ++ rd ++ ra ++ 0b000 ++ zahl
+  li    rd: reg, zahl: signed 19    => 0x7 ++ rd ++ 0b000000 ++ zahl
+  lti   rd: reg, ra: reg, zahl: signed 19 => 0x8 ++ rd ++ ra ++ 0b000 ++ zahl
+  shl   rd: reg, ra: reg, zahl: 19  => 0x9 ++ rd ++ ra ++ 0b000 ++ zahl
+  shr   rd: reg, ra: reg, zahl: 19  => 0xA ++ rd ++ ra ++ 0b000 ++ zahl
+
+  // Woher der Kern weiß, welchen Bildpunkt er rechnet
+  holx  rd: reg                     => 0xB ++ rd ++ 0b0000000000000000000000000
+  holy  rd: reg                     => 0xC ++ rd ++ 0b0000000000000000000000000
+  holt  rd: reg                     => 0xD ++ rd ++ 0b0000000000000000000000000
+
+  // Springt, wenn bei mindestens einem Kern ra nicht 0 ist. Die anderen warten so lange mit.
+  jany  ra: reg, ziel: 19           => 0xE ++ 0b000 ++ ra ++ 0b000 ++ ziel
+  // Malt den Bildpunkt mit der Farbe in ra und nimmt sich die nächsten vor.
+  pixel ra: reg                     => 0xF ++ 0b000 ++ ra ++ 0b0000000000000000000000
+}

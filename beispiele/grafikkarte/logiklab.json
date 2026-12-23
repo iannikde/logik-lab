@@ -1,0 +1,7 @@
+{
+  "name": "Grafikkarte",
+  "beschreibung": "Ein Prozessor gibt Arbeit an eine Grafikkarte ab: Acht Kerne rechnen gleichzeitig acht Bildpunkte. Vergleiche, wie viele Takte beide brauchen.",
+  "stufe": "Uni",
+  "reihenfolge": 5,
+  "start": "computer.chip"
+}

@@ -1,0 +1,6 @@
+chip Klingel {
+  in vorne, hinten
+  out laeuten
+
+  laeuten = vorne | hinten
+}

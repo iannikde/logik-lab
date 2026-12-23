@@ -1,0 +1,15 @@
+chip Schachbrett {
+  in x[6], y[5]
+  out farbe
+
+  farbe = x[0]
+}
+
+main chip Bild {
+  mem punkte[2048][1]
+  Screen(64, 32, source: punkte)
+
+  reg stelle[11] = 0
+  stelle <- stelle + 1
+  punkte[stelle] <- Schachbrett(x: stelle[0..5], y: stelle[6..10])
+}

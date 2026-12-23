@@ -1,0 +1,9 @@
+chip Ampel {
+  in weiter
+  out rot, gelb, gruen
+
+  reg zustand[2] = 0
+  rot = zustand == 0
+  gelb = 0
+  gruen = 0
+}

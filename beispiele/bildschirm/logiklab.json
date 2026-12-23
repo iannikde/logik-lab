@@ -1,0 +1,7 @@
+{
+  "name": "Bild ohne Prozessor",
+  "beschreibung": "Eine reine Schaltung malt Ringe um den Mauszeiger, tausende Bilder pro Sekunde.",
+  "stufe": "ab Klasse 10",
+  "reihenfolge": 3,
+  "start": "bild.chip"
+}

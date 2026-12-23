@@ -1,0 +1,226 @@
+/*
+ * Design-Tokens: einzige Quelle für Farben, Schrift und Radien.
+ * Richtung „Blaupause“: Rahmen und Schaltplan sind ein blaues Zeichenblatt mit Raster und weißen Linien.
+ * Editor und Listen sind das Gegenstück, die Weißpause: blaue Tinte auf Papier. Leitungen mit Strom sind gelb markiert.
+ * Neutraltöne erzeugt mit farben.py --akzent 260 --grund 260 --toenung 0.03.
+ * Komponenten nutzen nur die semantischen Klassen (bg-surface, text-muted …).
+ */
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
+@import "@fontsource-variable/atkinson-hyperlegible-mono/index.css";
+
+:root {
+  color-scheme: light dark;
+  --background: #f8fafe;
+  --surface: #ffffff;
+  --surface-muted: #f0f6ff;
+  --surface-strong: #e3edfc;
+  --foreground: #101f3a;
+  --muted: #56678a;
+  --border: #ccdaf1;
+  --border-control: #7a89a3;
+  --action: #1d55ae;
+  --action-foreground: #fcfcfc;
+  --emphasis: #1d55ae;
+  --danger: #b8332e;
+  --danger-soft: #fdecea;
+  --warning: #8a5600;
+  --warning-soft: #fdf3df;
+  --success: #007d3d;
+  --success-soft: #e0f5e5;
+  --overlay: rgb(8 26 62 / 0.5);
+
+  /* Das Zeichenblatt ist in beiden Fassungen blau. */
+  --frame: #123c80;
+  --frame-strong: #24569f;
+  --frame-foreground: #f2f7ff;
+  --frame-muted: #bcd2f5;
+  --board: #1a4c9c;
+  --board-part: #133d83;
+  --board-print: #f2f7ff;
+  --board-muted: #c6d9f7;
+  --board-off: #8fb5ee;
+  --board-on: #ffd84d;
+  --board-on-foreground: #1d1a05;
+  --board-grid: rgb(255 255 255 / 0.07);
+  --board-grid-strong: rgb(255 255 255 / 0.15);
+
+  --code-keyword: #1d55ae;
+  --code-name: #00676f;
+  --code-number: #9a4a00;
+  --code-string: #7a3d8a;
+  --code-comment: #56678a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #060f20;
+    --surface: #0c1628;
+    --surface-muted: #131f34;
+    --surface-strong: #1e2c45;
+    --foreground: #e9f1fe;
+    --muted: #95a9ca;
+    --border: #24334d;
+    --border-control: #667793;
+    --action: #2a66c8;
+    --action-foreground: #fcfcfc;
+    --emphasis: #7fb0ff;
+    --danger: #fd8a7f;
+    --danger-soft: #3a1c22;
+    --warning: #eba52e;
+    --warning-soft: #33260e;
+    --success: #35c26d;
+    --success-soft: #0f3025;
+    --overlay: rgb(0 4 14 / 0.65);
+
+    --frame: #0d2b5e;
+    --frame-strong: #1c4583;
+    --board: #133c7e;
+    --board-part: #0d2d63;
+    --board-grid: rgb(255 255 255 / 0.05);
+    --board-grid-strong: rgb(255 255 255 / 0.11);
+
+    --code-keyword: #7fb0ff;
+    --code-name: #62d2d6;
+    --code-number: #f3a862;
+    --code-string: #d6a2e4;
+    --code-comment: #95a9ca;
+  }
+}
+
+/* Nur semantische Farben und Radien, keine Tailwind-Standardpalette. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-strong: var(--surface-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-control: var(--border-control);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --color-emphasis: var(--emphasis);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-overlay: var(--overlay);
+  --color-frame: var(--frame);
+  --color-frame-strong: var(--frame-strong);
+  --color-frame-foreground: var(--frame-foreground);
+  --color-frame-muted: var(--frame-muted);
+  --color-board: var(--board);
+  --color-board-part: var(--board-part);
+  --color-board-print: var(--board-print);
+  --color-board-muted: var(--board-muted);
+  --color-board-off: var(--board-off);
+  --color-board-on: var(--board-on);
+  --color-board-on-foreground: var(--board-on-foreground);
+  --color-board-grid: var(--board-grid);
+  --color-board-grid-strong: var(--board-grid-strong);
+  --color-transparent: transparent;
+}
+
+@theme {
+  /* Atkinson Hyperlegible hält 0 und O, 1, l und I klar auseinander. Das zählt bei Binärzahlen. */
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 1.4;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.45;
+  --text-base: 16px;
+  --text-base--line-height: 1.5;
+  --text-lg: 18px;
+  --text-lg--line-height: 1.4;
+  --text-xl: 24px;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 36px;
+  --text-2xl--line-height: 1.15;
+
+  /* Reihe „scharf“: gezeichnet mit Lineal. Rund ist nur, was auch in der Zeichnung rund ist, etwa Ein- und Ausgänge. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-full: 999px;
+
+  --shadow-float: 0 12px 40px rgb(6 20 52 / 0.32);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--emphasis);
+  outline-offset: 1px;
+}
+
+/* Auf Blau wäre ein blauer Rahmen unsichtbar. */
+.on-board :focus-visible,
+.on-board:focus-visible {
+  outline-color: var(--board-on);
+}
+
+/* Der Bildschirm darin zeigt selbst, dass er die Tasten bekommt. */
+.on-board .focus-shown-inside:focus-visible {
+  outline: none;
+}
+
+/*
+ * Zeichenraster. Ein Kästchen misst --cell, jede fünfte Linie ist kräftiger. Gezählt wird von der Mitte aus.
+ * Der Schaltplan setzt Größe und Versatz selbst, damit das Raster mit der Zeichnung wächst.
+ */
+@utility drawing-grid {
+  --cell: 20px;
+  --grid-x: 0px;
+  --grid-y: 0px;
+  background-image:
+    linear-gradient(to right, var(--board-grid-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--board-grid-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--board-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--board-grid) 1px, transparent 1px);
+  /* Prozentwerte richten die Kachel mittig aus, die halbe Kachel dazu legt eine Linie genau auf den gewünschten Punkt. */
+  background-position:
+    calc(50% + var(--cell) * 2.5 + var(--grid-x)) calc(50% + var(--cell) * 2.5 + var(--grid-y)),
+    calc(50% + var(--cell) * 2.5 + var(--grid-x)) calc(50% + var(--cell) * 2.5 + var(--grid-y)),
+    calc(50% + var(--cell) / 2 + var(--grid-x)) calc(50% + var(--cell) / 2 + var(--grid-y)),
+    calc(50% + var(--cell) / 2 + var(--grid-x)) calc(50% + var(--cell) / 2 + var(--grid-y));
+  background-size:
+    calc(var(--cell) * 5) calc(var(--cell) * 5),
+    calc(var(--cell) * 5) calc(var(--cell) * 5),
+    var(--cell) var(--cell),
+    var(--cell) var(--cell);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

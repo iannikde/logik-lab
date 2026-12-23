@@ -1,0 +1,15 @@
+import "befehlszaehler"
+
+chip Prozessor {
+  in befehl[8]
+  out adresse[4], akku[8]
+
+  op = befehl[4..7]
+  n = befehl[0..3]
+
+  reg a[8] = 0
+  akku = a
+
+  zaehler = Befehlszaehler(ziel: n, springen: 0, halt: op == 0)
+  adresse = zaehler.adresse
+}

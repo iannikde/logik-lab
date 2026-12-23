@@ -1,0 +1,49 @@
+import "teile/gatter"
+import "teile/addierer"
+
+// Rechnet mit zwei Zahlen. f wählt die Rechenart:
+// 0 plus, 1 minus, 2 und, 3 oder, 4 entweder-oder, 5 links schieben, 6 rechts schieben, 7 kleiner
+chip Rechenwerk {
+  in a[16], b[16], f[3]
+  out y[16]
+
+  // Minus ist Plus mit umgedrehten Bits und einem Übertrag am Anfang.
+  minus = f == 1 | f == 7
+  wire b2[16], und[16], oder[16], anders[16]
+  for i in 0..15 {
+    dreh = EntwederOder(b[i], minus)
+    b2[i] = dreh.y
+    g1 = Und(a[i], b[i])
+    g2 = Oder(a[i], b[i])
+    g3 = EntwederOder(a[i], b[i])
+    und[i] = g1.y
+    oder[i] = g2.y
+    anders[i] = g3.y
+  }
+  plus = Addierer(a, b2, minus)
+
+  // Fehlt beim Minus der Übertrag, war a kleiner als b.
+  y = match f {
+    0 | 1 => plus.summe
+    2 => und
+    3 => oder
+    4 => anders
+    5 => a << b[0..3]
+    6 => a >> b[0..3]
+    7 => extend(~plus.uebertrag, 16)
+  }
+}
+
+test Rechenwerk {
+  a b f | y
+  20 22 0 | 42
+  50 8 1 | 42
+  8 50 1 | 65494
+  12 10 2 | 8
+  12 10 3 | 14
+  12 10 4 | 6
+  3 4 5 | 48
+  48 4 6 | 3
+  3 4 7 | 1
+  4 3 7 | 0
+}

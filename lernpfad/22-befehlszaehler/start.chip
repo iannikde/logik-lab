@@ -1,0 +1,8 @@
+chip Befehlszaehler {
+  in ziel[4], springen, halt
+  out adresse[4]
+
+  reg pc[4] = 0
+  pc <- pc + 1
+  adresse = pc
+}

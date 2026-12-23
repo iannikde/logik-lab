@@ -1,0 +1,6 @@
+chip Mehrheit {
+  in a, b, c
+  out ja
+
+  ja = a & b | a & c | b & c
+}

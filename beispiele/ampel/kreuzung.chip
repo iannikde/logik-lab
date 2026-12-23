@@ -1,0 +1,21 @@
+import "steuerung"
+
+// Die Ampel mit echter Zeit. Starte mit Volldampf und drücke die Taste.
+main chip Kreuzung {
+  uhr = Clock()
+  taste = Button("Fußgänger")
+
+  // Aus der Uhr wird ein kurzes Zeichen je Sekunde.
+  reg letzte[16] = 0
+  letzte <- uhr.seconds
+  sekunde = uhr.seconds != letzte
+
+  ampel = Steuerung(sekunde: sekunde, wunsch: taste.on)
+
+  Lamp(ampel.rot, "Rot")
+  Lamp(ampel.gelb, "Gelb")
+  Lamp(ampel.gruen, "Grün")
+  Lamp(ampel.gehen, "Gehen")
+  Lamp(ampel.kommtGleich, "Bitte warten")
+  Display(ampel.rest, "Sekunden")
+}

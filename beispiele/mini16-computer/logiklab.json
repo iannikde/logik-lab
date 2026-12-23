@@ -1,0 +1,7 @@
+{
+  "name": "Mini16-Computer",
+  "beschreibung": "Ein ganzer Rechner, Schritt für Schritt aus NAND-Gattern: Rechenwerk, Prozessor, Bildschirm, Tastatur und ein kleines Betriebssystem.",
+  "stufe": "Oberstufe",
+  "reihenfolge": 4,
+  "start": "computer.chip"
+}

@@ -1,0 +1,6 @@
+chip Nachtlicht {
+  in hell
+  out licht
+
+  licht = ~hell
+}

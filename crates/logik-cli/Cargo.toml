@@ -1,0 +1,18 @@
+[package]
+name = "logik-cli"
+description = "Logik-Lab auf der Kommandozeile: prüfen, testen, ausführen, messen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "logiklab"
+path = "src/main.rs"
+
+[dependencies]
+logik-core = { workspace = true }
+logik-run = { workspace = true }
+anyhow = { workspace = true }
+
+[lints]
+workspace = true

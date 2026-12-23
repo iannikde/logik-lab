@@ -1,0 +1,8 @@
+import "nicht"
+
+chip Oder {
+  in a, b
+  out y
+
+  y = nand(a, b)
+}

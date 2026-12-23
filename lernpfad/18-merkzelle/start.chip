@@ -1,0 +1,7 @@
+chip Merkzelle {
+  in wert[8], speichern
+  out inhalt[8]
+
+  reg r[8]
+  inhalt = r
+}

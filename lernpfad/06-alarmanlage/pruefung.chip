@@ -1,0 +1,13 @@
+import "alarmanlage"
+
+test Alarmanlage {
+  scharf tuer fenster | alarm
+  0 0 0 | 0
+  0 1 0 | 0
+  0 0 1 | 0
+  0 1 1 | 0
+  1 0 0 | 0
+  1 1 0 | 1
+  1 0 1 | 1
+  1 1 1 | 1
+}

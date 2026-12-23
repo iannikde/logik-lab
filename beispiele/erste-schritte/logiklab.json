@@ -1,0 +1,7 @@
+{
+  "name": "Erste Schritte",
+  "beschreibung": "Schalter, Taster, Lampen und eine Zahlenanzeige. Zum Anfassen und Umbauen.",
+  "stufe": "ab Klasse 6",
+  "reihenfolge": 1,
+  "start": "schaltpult.chip"
+}

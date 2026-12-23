@@ -1,0 +1,11 @@
+chip Ampel {
+  in weiter
+  out rot, gelb, gruen
+
+  reg zustand[2] = 0
+  zustand <- zustand + 1 when weiter
+
+  rot = zustand == 0 | zustand == 1
+  gelb = zustand == 1 | zustand == 3
+  gruen = zustand == 2
+}

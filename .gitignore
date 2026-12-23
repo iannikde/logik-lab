@@ -1,0 +1,25 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Persönlich und geheim
+.env
+.env.*
+!.env.example
+
+# Interne Dokumente und Arbeitsregeln, nur lokal
+AGENTS.md
+AGENTS.local.md
+CLAUDE.md
+CLAUDE.local.md
+docs/intern/
+.claude/
+.agents/
+.codex/
+
+# Build-Ausgaben
+target/
+node_modules/
+dist/
+app/src-tauri/gen/
+app/src/requests/generated/

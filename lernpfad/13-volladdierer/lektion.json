@@ -1,0 +1,9 @@
+{
+  "titel": "Mit Übertrag",
+  "kapitel": "Rechnen mit 0 und 1",
+  "stufe": "ab Klasse 9",
+  "datei": "volladdierer",
+  "braucht": [
+    "halbaddierer"
+  ]
+}

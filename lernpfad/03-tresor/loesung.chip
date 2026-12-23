@@ -1,0 +1,6 @@
+chip Tresor {
+  in schluessel, zahl
+  out offen
+
+  offen = schluessel & zahl
+}

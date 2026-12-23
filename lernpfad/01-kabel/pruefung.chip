@@ -1,0 +1,7 @@
+import "kabel"
+
+test Kabel {
+  schalter | lampe
+  0        | 0
+  1        | 1
+}
