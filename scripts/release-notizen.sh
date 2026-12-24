@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Prüft, ob eine Version überall gleich eingetragen ist, und schreibt ihre Release-Notizen aus CHANGELOG.md.
-# Aufruf: scripts/release-notizen.sh <version> <zieldatei>
+# Aufruf: scripts/release-notizen.sh <version> <zieldatei> [mit-mac]
+# Mit „mit-mac“ nennen die Notizen auch die Mac-Datei. Sie kommt erst nach den Windows-Dateien ins Release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 version="$1"
@@ -24,12 +25,15 @@ awk -v v="$version" '
 ' CHANGELOG.md >"$out"
 grep -q '[^[:space:]]' "$out" || fail "In CHANGELOG.md fehlt der Abschnitt „## $version“."
 
-cat >>"$out" <<EOF
-
-### Herunterladen
-
-- **Windows 10 und 11:** \`Logik-Lab_${version}_x64-setup.exe\`. Braucht keine Admin-Rechte.
-- **Mac ab macOS 12:** \`Logik-Lab_${version}_universal.dmg\`, für Apple-Chips und Intel. Öffnen und Logik-Lab in den Ordner „Programme“ ziehen.
-
-Die Dateien haben kein gekauftes Herausgeber-Zertifikat. Beim ersten Start warnen Windows und macOS deshalb. So geht es weiter: [Installieren](https://github.com/iannikde/logik-lab#installieren)
-EOF
+{
+  echo
+  echo "### Herunterladen"
+  echo
+  echo "- **Windows 10 und 11:** \`Logik-Lab_${version}_x64-setup.exe\`, für die meisten die richtige Wahl. Braucht keine Admin-Rechte."
+  echo "- **Windows als MSI:** \`Logik-Lab_${version}_x64_de-DE.msi\`, etwa zum Verteilen im Computerraum. Installiert für alle Nutzer und braucht Admin-Rechte."
+  if [[ "${3:-}" == mit-mac ]]; then
+    echo "- **Mac ab macOS 12:** \`Logik-Lab_${version}_universal.dmg\`, für Apple-Chips und Intel. Öffnen und Logik-Lab in den Ordner „Programme“ ziehen."
+  fi
+  echo
+  echo "Die Dateien haben kein gekauftes Herausgeber-Zertifikat. Beim ersten Start kommt deshalb eine Warnung. So geht es weiter: [Installieren](https://github.com/iannikde/logik-lab#installieren)"
+} >>"$out"

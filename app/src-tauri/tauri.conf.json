@@ -29,14 +29,15 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["dmg", "nsis"],
+    "targets": ["dmg", "nsis", "msi"],
     "category": "Education",
     "shortDescription": "Schaltkreise schreiben, vom Schalter bis zum eigenen Computer",
     "longDescription": "Logik-Lab ist eine Lernumgebung für Digitaltechnik: Schaltkreise als Text, automatischer Schaltplan, Zeitlupe und schnelle Simulation bis zu CPU, Betriebssystem und Grafikkarte.",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "macOS": { "minimumSystemVersion": "12.0", "signingIdentity": "-" },
     "windows": {
-      "nsis": { "installMode": "currentUser", "languages": ["German"], "displayLanguageSelector": false }
+      "nsis": { "installMode": "currentUser", "languages": ["German"], "displayLanguageSelector": false },
+      "wix": { "language": "de-DE" }
     }
   }
 }

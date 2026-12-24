@@ -2,9 +2,9 @@
 
 ## Unveröffentlicht
 
-## 0.1.0 – 2026-12-24
+## 0.1.1 – 2026-12-24
 
-Die erste Fassung von Logik-Lab, ein Prototyp mit allen Grundfunktionen.
+Die erste veröffentlichte Fassung von Logik-Lab, ein Prototyp mit allen Grundfunktionen.
 
 - Schreibe Schaltungen als Text und sieh sofort den Schaltplan. Leitungen mit Strom leuchten gelb.
 - Lerne in 27 Aufgaben mit Prüfung, von zwei Schaltern bis zum eigenen Prozessor.

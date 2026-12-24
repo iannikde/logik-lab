@@ -29,7 +29,7 @@ Aus dem Text entsteht sofort ein Schaltplan, in dem man den Strom fließen sieht
 
 Die neueste Fassung liegt unter [**Releases**](https://github.com/iannikde/logik-lab/releases/latest).
 
-**Windows 10 und 11:** `Logik-Lab_<Version>_x64-setup.exe` laden und starten. Admin-Rechte sind nicht nötig. Warnt Windows vor einem unbekannten Herausgeber, auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken.
+**Windows 10 und 11:** `Logik-Lab_<Version>_x64-setup.exe` laden und starten. Admin-Rechte sind nicht nötig. Für den Computerraum gibt es dieselbe Fassung als `Logik-Lab_<Version>_x64_de-DE.msi`, sie installiert für alle Nutzer und braucht Admin-Rechte. Warnt Windows vor einem unbekannten Herausgeber, auf **Weitere Informationen** und dann auf **Trotzdem ausführen** klicken.
 
 **Mac ab macOS 12, Apple-Chip oder Intel:** `Logik-Lab_<Version>_universal.dmg` laden, öffnen und Logik-Lab in den Ordner „Programme“ ziehen. Beim ersten Start meldet macOS, dass es die App nicht überprüfen kann. Dann **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und weiter unten auf **Dennoch öffnen** klicken.
 
